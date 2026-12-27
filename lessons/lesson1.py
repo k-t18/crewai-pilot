@@ -11,7 +11,11 @@ from crewai import Agent, Task, Crew, LLM
 def run_lesson1():
     load_dotenv()
 
-    llm = LLM(model=os.getenv("MODEL"), temperature=0.5)
+    # llm = LLM(model=os.getenv("MODEL"), temperature=0.5)
+    llm = LLM(
+    model="ollama/qwen3.5:2b",
+    base_url="http://localhost:11434",
+)
 
     teacherAgent = Agent(
         role="ERPNext Teacher",
