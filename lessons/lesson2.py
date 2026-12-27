@@ -1,11 +1,16 @@
-import os
+from crewai import LLM, Agent, Crew, Process, Task
 from dotenv import load_dotenv
-from crewai import Agent, Task, Crew, LLM, Process
 
 
 def run_lesson2():
     load_dotenv()
-    llm = LLM(model=os.getenv("MODEL"), temperature=0.3)
+    # llm = LLM(model=os.getenv("MODEL"), temperature=0.3)
+    llm = LLM(
+        model="ollama/qwen3.5:2b",
+        base_url="http://localhost:11434",
+        reasoning_effort="none",
+        max_tokens=400,
+    )
 
     researcher = Agent(
         role="ERPNext Researcher",
@@ -25,13 +30,13 @@ def run_lesson2():
 
     research_task = Task(
         description="Research {topic}. Cover: what it is, when to use it, one common mistake.",
-        expected_output="5 factual bullet points.",
+        expected_output="5 factual bullet points. under 100 words.",
         agent=researcher,
     )
 
     write_task = Task(
         description="Write a LinkedIn post using the research. Max 120 words.",
-        expected_output="A LinkedIn post with a hook line, 3 short paragraphs, and 3 hashtags.",
+        expected_output="A LinkedIn post with a hook line, under 120 words, and 3 hashtags.",
         agent=writer,
         context=[research_task],
         output_file="output/post.md",
